@@ -1,0 +1,14 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+## Docker
+*.log
+
+## Sistema
+Thumbs.db
+.DS_Store

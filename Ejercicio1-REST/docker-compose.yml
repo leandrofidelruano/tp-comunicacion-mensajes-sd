@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  inventory:
+    build: ./InventoryService
+    container_name: inventory
+    ports:
+      - "5001:8080"
+
+  orders:
+    build: ./OrdersService
+    container_name: orders
+    ports:
+      - "5000:8080"
+    environment:
+      - InventoryUrl=http://inventory:8080/
+    depends_on:
+      - inventory
