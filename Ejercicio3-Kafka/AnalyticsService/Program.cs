@@ -7,7 +7,10 @@ var config = new ConsumerConfig
 {
     BootstrapServers = Environment.GetEnvironmentVariable("KafkaServer") ?? "localhost:9092",
     GroupId = "analytics-service",
-    AutoOffsetReset = AutoOffsetReset.Earliest
+    AutoOffsetReset = AutoOffsetReset.Earliest,
+    // como en NotificationService: el offset se confirma recien despues
+    // de procesar, asi no se pierden eventos si el servicio se cae
+    EnableAutoCommit = false
 };
 
 var contadores = new Dictionary<string, int>();
@@ -33,6 +36,9 @@ while (true)
         Console.WriteLine($"[x] Evento {evento.Estado} del pedido {evento.PedidoId} (offset {cr.Offset})");
         Console.WriteLine("    Pedidos por estado: " + string.Join(", ", contadores.Select(c => $"{c.Key}={c.Value}")));
         Console.WriteLine("    Unidades vendidas: " + string.Join(", ", unidadesPorProducto.Select(c => $"{c.Key}={c.Value}")));
+
+        // recien aca queda confirmado el offset
+        consumer.Commit(cr);
     }
     catch (ConsumeException ex)
     {

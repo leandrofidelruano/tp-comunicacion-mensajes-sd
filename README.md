@@ -119,6 +119,8 @@ Hay dos consumidores del mismo topic, cada uno con su propio `GroupId`:
 
 Como están en grupos distintos, los dos reciben todos los eventos.
 
+Los dos consumidores tienen `EnableAutoCommit = false` y hacen `Commit()` recién después de procesar cada evento. Si un servicio se cae, al volver a levantar sigue desde el último offset que confirmó: no se saltea eventos (como pasaría con el auto-commit, que confirma el offset sin importar si el evento se procesó o no).
+
 Prueba:
 
 ```bash
